@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Tema das telas de detalhe. Alto contraste = troca de variáveis (+ variante hc: do Tailwind). */
+  .detail-theme {
+    --dt-bg: #f8fafc;
+    --dt-surface: #ffffff;
+    --dt-surface-2: #f1f5f9;
+    --dt-border: #e2e8f0;
+    --dt-text: #1e293b;
+    --dt-muted: #475569;
+  }
+  .detail-theme[data-contrast='high'] {
+    --dt-bg: #000000;
+    --dt-surface: #18181b;
+    --dt-surface-2: #27272a;
+    --dt-border: #facc15;
+    --dt-text: #fde047;
+    --dt-muted: #fef08a;
+  }
+}
+
+@layer components {
+  /* Anel de foco padrão (fundos claros) e para fundos escuros */
+  .focus-ring {
+    @apply outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-100;
+  }
+  .focus-ring-dark {
+    @apply outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-blue-950;
+  }
+  .detail-theme .focus-ring {
+    @apply focus-visible:ring-offset-dt-bg;
+  }
+  /* data-contrast está no próprio .detail-theme, então a variante hc: não casa aqui */
+  .detail-theme[data-contrast='high'] .focus-ring:focus-visible {
+    --tw-ring-color: #fde047;
+  }
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  margin: 0;
+  background-color: #f1f5f9;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+/* Acessibilidade: respeita a preferência do sistema por menos movimento.
+   Cobre animações CSS (animate-ping/bounce/pulse). O Framer Motion é tratado
+   via <MotionConfig reducedMotion="user"> no App. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
